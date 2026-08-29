@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Streetline // Afterhours</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="boot">
+    <div class="boot-logo">STREETLINE</div>
+    <div class="boot-sub">AFTERHOURS</div>
+    <div class="loader"><i></i></div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <header class="topbar">
+    <div class="logo">STREETLINE <span>// AFTERHOURS</span></div>
+    <div class="server-pill"><span class="dot"></span> EU-1 • ONLINE SOON</div>
+  </header>
+
+  <aside class="hud">
+    <div class="speed-card">
+      <div class="speed-row"><span id="speed">0</span><small>KM/H</small></div>
+      <div class="rpm"><i id="rpmBar"></i></div>
+      <div class="meta"><span id="gear">N</span><span id="stageTxt">STOCK</span></div>
+    </div>
+    <button class="primary" id="garageBtn">GARAGE</button>
+  </aside>
+
+  <section id="garage" class="sheet hidden">
+    <div class="sheet-head">
+      <div>
+        <small>STREETLINE CUSTOMS</small>
+        <h2>Build your car</h2>
+      </div>
+      <button id="closeGarage">✕</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="visual">VISUAL</button>
+      <button class="tab" data-tab="performance">ECU</button>
+      <button class="tab" data-tab="stance">STANCE</button>
+    </div>
+
+    <div class="tabpane" id="visual">
+      <label>Body color <input id="bodyColor" type="color" value="#d9d9d9"></label>
+      <label>Caliper color <input id="caliperColor" type="color" value="#ff3b30"></label>
+      <label>Window tint <input id="tint" type="range" min="0" max="90" value="55"></label>
+      <label>Underglow <input id="underglow" type="checkbox"></label>
+    </div>
+
+    <div class="tabpane hidden" id="performance">
+      <label>ECU
+        <select id="ecu">
+          <option value="0">Stock</option>
+          <option value="1">Stage 1</option>
+          <option value="2">Stage 2</option>
+          <option value="3">Stage 3</option>
+        </select>
+      </label>
+      <label>Pops & Bangs <input id="pops" type="checkbox"></label>
+      <label>Launch Control <input id="launch" type="checkbox"></label>
+    </div>
+
+    <div class="tabpane hidden" id="stance">
+      <label>Ride height <input id="rideHeight" type="range" min="0" max="100" value="48"></label>
+      <label>Wheel size <input id="wheelSize" type="range" min="17" max="22" value="19"></label>
+      <label>Camber <input id="camber" type="range" min="0" max="8" value="1"></label>
+    </div>
+
+    <button class="save" id="saveBuild">APPLY BUILD</button>
+  </section>
+
+  <div id="mobile">
+    <div class="left-controls">
+      <button data-key="KeyA">◀</button>
+      <button data-key="KeyD">▶</button>
+    </div>
+    <div class="right-controls">
+      <button data-key="KeyW" class="gas">GAS</button>
+      <button data-key="KeyS">BRAKE</button>
+      <button data-key="Space">DRIFT</button>
+    </div>
+  </div>
+
+  <div class="tips">WASD • SPACE DRIFT • SHIFT BOOST • G GARAGE</div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
